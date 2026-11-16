@@ -5,31 +5,60 @@ import "./App.css";
 import { ItemListContainer } from "./components/ItemListContainer/ItemListContainer";
 import { ItemDetailContainer } from "./components/ItemDetailContainer/ItemDetailContainer";
 import { CartView } from "./components/Cart/CartView";
-import { FormContainer } from "./components/Form/FormContainer";
-import { FormUI } from "./components/Form/FormUI";
+//import { FormContainer } from "./components/Form/FormContainer";
+//import { FormUI } from "./components/Form/FormUI";
+import { ProductFormContainer } from "./components/adminComponents/ProductForm/ProductFormContainer";
+import { ProductSuccess } from "./components/adminComponents/ProductSuccess";
+import { PublicLayout } from "./layout/PublicLayout";
+import { AdminLayout } from "./layout/AdminLayout";
+import { Login } from "./Login/Login";
+import { ProtectedRoute } from "./components/ProtectedRoute/ProtectedRoute";
+import { Dashboard } from "./components/adminComponents/Dashboard/Dashboard";
+
 
 function App() {
   return (
     <>
-      <Header />
-      <main>
-        <Routes>
-          <Route path="/" element={<ItemListContainer />} />
-          <Route path="/cart" element={<CartView />} />
-          <Route path="/product/:id" element={<ItemDetailContainer />} />
-          {/* opcional: filtro por categorias */}
-          <Route path="/category/:category" element={<ItemListContainer />} />
-        </Routes>
+    //rutas publicas
+    <Routes>
 
-        <section className="container my-4">
-          <h2>Formulario de contacto</h2>
-          <FormContainer />
-        </section>
+     <Route  element={<PublicLayout/>} />
 
-      </main>
-      
-        <Footer/>
+      <Route path="/" element={<ItemListContainer/>}   />
+      //ruta opcional para categorias
+      <Route path="/category/:category" element={<ItemListContainer/>} />
+      <Route path="/product/:id" element={ <ItemDetailContainer/>} />
+      <Route path="cart" element= {<CartView/>} />
+     <Route/>
+
+     //por fuera de adminLouyout por si no estamos logueados
+
+     <Route path="/admin/login" element= {<Login />} /> 
+
+//admin
+
+     <Route
+      path="/admin"
+      element={
+         <ProtectedRoute>
+         <AdminLayout />
+         </ProtectedRoute>
         
+      }
+      >
+//rutas admin
+       <Route index element={<Navigate to={"dashboard"} />} />
+        <Route path="dashboard" element={<dashboard />} />
+        <Route path="products/new" element={<ProductFormContainer/>}/>
+        <Route path="product/success/:id" element={<ProductSuccess/>}/>
+     
+     </Route>
+
+
+
+    </Routes>
+
+      
 
         
     </>

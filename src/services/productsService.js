@@ -22,7 +22,7 @@ export  const productsRef = collection(db, "products");
 
         const snapshot = await getDocs(productsRef);
 
-        const productsFormat = snapshot.doc.map((doc)=>{
+        const productsFormat = snapshot.docs.map((doc)=>{
 
             return { id: doc.id, ...doc.data()}
         })
@@ -41,7 +41,7 @@ export  const productsRef = collection(db, "products");
 
  /* traer productos por id */
 
- export const getProductsById = () =>{
+ export const getProductsById = async(id) =>{
      
     try {
         
@@ -50,7 +50,7 @@ export  const productsRef = collection(db, "products");
         
         if(snapshot.exits()){
 
-            const products = {id: snapshot.id, ...snapshot.data()};
+            const product = {id: snapshot.id, ...snapshot.data()};
             console.log("Doc:", product);
             return product;
 
@@ -66,6 +66,7 @@ export  const productsRef = collection(db, "products");
     } catch (error) {
         console.error("Error al traer producto por ID:", error);
         throw error;
+    }
     }
 
 /*Filtramos por category */
@@ -102,9 +103,10 @@ export const getByCategory = async(category) => {
         console.error("Error al filtrar los productos", error);
         throw error;
     }
-
+    
+}
     //alta producto
-export const createProduct =(productData) =>{
+export const createProduct = async(productData) =>{
 
     try {
         
@@ -125,7 +127,7 @@ export const createProduct =(productData) =>{
 
       
 
-}
 
-}
+
+
 
