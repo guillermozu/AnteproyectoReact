@@ -11,7 +11,7 @@ import {
 
  import { db } from "../firebase/config";
 
-export  const productsRef = collection(db, "products");
+export  const productsRef = collection(db, "productos nacionales");
 
 
  /*traer productos*/

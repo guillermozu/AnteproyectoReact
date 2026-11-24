@@ -3,13 +3,12 @@ import { getFirestore } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
 
 const firebaseConfig = {
-
-    apiKey: "AIzaSyALsKEg6hMwRwh2eNm0YyFamU4g5fB2heg",
-  authDomain: "ecommerce-c17bf.firebaseapp.com",
-  projectId: "ecommerce-c17bf",
-  storageBucket: "ecommerce-c17bf.firebasestorage.app",
-  messagingSenderId: "841951314749",
-  appId: "1:841951314749:web:69f247236a302721d0fb54"
+  apiKey: "AIzaSyBv2kZQj682XeuF1H0bwJ83ie8kcAciVCk",
+  authDomain: "proyects-a0a4c.firebaseapp.com",
+  projectId: "proyects-a0a4c",
+  storageBucket: "proyects-a0a4c.firebasestorage.app",
+  messagingSenderId: "824764676765",
+  appId: "1:824764676765:web:c22cef368c336c568bf274"
 };
 
 

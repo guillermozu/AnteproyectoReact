@@ -22,7 +22,7 @@ export const ProductFormUI = ({
                     value={product.name}
                     onChange={onChange}
                     
-                    />{error.name && <p className="error" >{errors.name}</p>}
+                    />{errors.name && <p className="error" >{errors.name}</p>}
                 </div>
 
                 <div>
@@ -32,10 +32,8 @@ export const ProductFormUI = ({
                     name="price"
                     value={product.price}
                     onChange={onChange}
-                    
-                    
-                    
-                    
+                                       
+                                     
                     />
                 </div>
 

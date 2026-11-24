@@ -1,4 +1,4 @@
-export const validateProducts = (product) =>{
+export const validateProduct = (product) =>{
 
     const errors = {};
 
