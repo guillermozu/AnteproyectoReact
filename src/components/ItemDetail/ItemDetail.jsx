@@ -4,6 +4,7 @@ import "./ItemDetail.css";
 
 export const ItemDetail = ({ item }) => {
   const { addItem } = useCart();
+  console.log("item recibido en itemDetail:", item);
   return (
     <div className="detail-wrapper">
       <Item {...item}>

@@ -1,130 +1,100 @@
 import {
-    addDoc,
-    collection,
-    doc,
-    getDoc,
-    getDocs,
-    query,
-    where,
+  addDoc,
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  query,
+  where,
+} from "firebase/firestore";
+import { db } from "../firebase/config";
+import { ProductFormUI } from "../components/adminComponents/ProductForm/ProductFormUI";
 
- } from "firebase/firestore"
+//Todas las funciones van a utilizar esta coleccion.
+//La hacemos global y que todas la usen en vez defirla varias veces
+// Creamos la referencia a la coleccion: en mi caso se llama "products"
+const productsRef = collection(db, "products");
 
- import { db } from "../firebase/config";
+/*TRAER PRODUCTOS*/
+export const getProducts = async () => {
+  try {
+    //Esto no nos da el objeto de producto directo,
+    // sino un tipo especial de firestore. Seria como una "foto" de lo que hay
+    //al momento, mas otras cosas. Es un "QuerySnapshot"
+    const snapshot = await getDocs(productsRef);
 
-export  const productsRef = collection(db, "productos nacionales");
+    const productsFormat = snapshot.docs.map((doc) => {
+      return { ...doc.data(), id: doc.id  };
+    });
+    console.log("Productos obtenidos", productsFormat)
+    return productsFormat;
+  } catch (error) {
+    console.log("Error al traer productos", error);
+    throw error;
+  }
+};
 
+/*TRAER PRODUCTO POR ID*/
+// Funcion que SOLO pide un dato
+export const getProductById = async (id) => {
+  try {
+    // Creamos la referencia al documento
+    const productRef = doc(productsRef, id);
 
- /*traer productos*/
+    // Traemos el documento:
+    const snapshot = await getDoc(productRef);
 
- export const getProducts = async () =>{
+    // Verificamos si existe
+    if (snapshot.exists()) {
+      const product = { ...snapshot.data(), id: snapshot.id };
+      console.log("Doc:", product);
+      return product;
+    } else {
+      return null;
+    }
+  } catch (error) {
+    console.error("Error al traer producto por ID:", error);
+    throw error;
+  }
+};
 
-    try{
+/*SI FILTRAMOS POR CATEGORY*/
+export const getByCategory = async (category) => {
+  try {
+    let queryRef;
 
-        const snapshot = await getDocs(productsRef);
-
-        const productsFormat = snapshot.docs.map((doc)=>{
-
-            return { id: doc.id, ...doc.data()}
-        })
-               
-        return productsFormat;
-
-    }catch(error){
-
-        console.log("Error al traer productos", error)
-        throw error;
+    //truthy
+    if (category) {
+      queryRef = query(productsRef, where("category", "==", category));
+    } else {
+      queryRef = productsRef;
     }
 
- }
+    // Traer los documentos:
+    const snapshot = await getDocs(queryRef);
+    //Mapeo de datos para formateo
+    const productsFormat = snapshot.docs.map((doc) => {
+      return { id: doc.id, ...doc.data() };
+    });
+    return productsFormat;
+  } catch (error) {
+    console.error("Error al filtrar productos:", error);
+    throw error;
+  }
+};
 
+/*ALTA DE PRODUCTO*/
+export const createProduct = async (productData) => {
+  try {
+    //Tan facil como usar la funcion addDoc y pasarle la coleccion y el doc a agregar
+    const docRef = await addDoc(productsRef, productData);
 
-
- /* traer productos por id */
-
- export const getProductsById = async(id) =>{
-     
-    try {
-        
-        const productRef = doc(productsRef, id);
-        const snapshot = await getDoc(productRef);
-        
-        if(snapshot.exits()){
-
-            const product = {id: snapshot.id, ...snapshot.data()};
-            console.log("Doc:", product);
-            return product;
-
-
-        }else{
-
-            return null;
-        }
-
-
-
-
-    } catch (error) {
-        console.error("Error al traer producto por ID:", error);
-        throw error;
-    }
-    }
-
-/*Filtramos por category */
-
-export const getByCategory = async(category) => {
-
-    try {
-
-        let queryRef;
-        if(category){
-
-            queryRef = query(productsRef, where("category","==",category))
-        }else{
-
-            queryRef = productsRef;
-        }
-        //traer los documentos
-
-        const snapshot = await getDocs(queryRef);
-
-        //Mapeo
-
-        const productsFormat = snapshot.docs.map((doc) => {
-
-            return {
-                id: doc.id, ...doc.data()
-            };
-
-        });
-
-        return productsFormat;
-
-    } catch (error) {
-        console.error("Error al filtrar los productos", error);
-        throw error;
-    }
-    
-}
-    //alta producto
-export const createProduct = async(productData) =>{
-
-    try {
-        
-        const docRef = await addDoc(productsRef, productData);
-        return docRef.id;
-
-
-
-    } catch (error) {
-        console.error("Error al crear producto:", error);
-        throw error;
-    }
-
-
-
-}
-
-
+    return docRef.id; // opcional, por si quieren usar el id para algo
+  } catch (error) {
+    console.error("Error al crear producto:", error);
+    throw error;
+  }
+};
       
 
 

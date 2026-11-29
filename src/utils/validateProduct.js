@@ -1,36 +1,24 @@
-export const validateProduct = (product) =>{
+export const validateProduct = (product) => {
+  const errors = {};
 
-    const errors = {};
+  if (!product.name.trim()) {
+    errors.name = "El nombre es obligatorio";
+  }
 
-    if (!product.name.trim()){
-        errors.name = "El nombre es obligatorio";
-        }
-    
+  if (!product.price || product.price <= 0) {
+    errors.price = "El precio debe ser mayor que 0";
+  }
 
-    if (!product.price || product.price <= 0){
+  if (!product.description.trim()) {
+    errors.description = "La descripción es obligatoria";
+  }
 
-      errors.name = "El precio debe ser mayor que 0";  
-    }
+  if (!product.category.trim()) {
+    errors.category = "La categoria es obligatoria";
+  }
 
-    if(!product.description.trim()){
-
-        errors.name = "La descripcion no puede no estar" 
-
-    }
-
-    if(!product.category.trim()){
-
-        errors.name = "Debe cargar la categoria"
-    }
-
-    if(!product.file){
-
-        errors.name = "Debe agregar una imagen"
-    }   
-    return errors;
-    };
-
-
-    
-
-    
+  if (!product.file) {
+    errors.file = "Debes seleccionar una imagen";
+  }
+  return errors;
+};

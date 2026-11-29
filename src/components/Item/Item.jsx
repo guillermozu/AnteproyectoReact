@@ -1,5 +1,8 @@
 import "./Item.css";
 export const Item = ({ name, price, description, image, children }) => {
+  
+    console.log("URL de imagen:", image);
+
   return (
     <article className="card">
       <img src={image} />
@@ -7,7 +10,7 @@ export const Item = ({ name, price, description, image, children }) => {
       <p>{description}</p>
       <p>${price}</p>
 
-      {/* Podemos usar children y reutilizar este componente */}
+      
       {children}
     </article>
   );

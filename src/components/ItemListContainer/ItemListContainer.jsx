@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
 import { ItemList } from "../ItemList/ItemList";
-import { getProducts } from "../../services/productsService"
-
-
-
+import { getProducts } from "../../services/productsService";
 
 export const ItemListContainer = () => {
   const [products, setProducts] = useState([]);
@@ -11,6 +8,7 @@ export const ItemListContainer = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    //Usamos la funcion del productsService.js
     getProducts()
       .then((data) => setProducts(data))
       .catch((error) => setErrors(error.message))

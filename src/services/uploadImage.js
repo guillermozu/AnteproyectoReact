@@ -1,33 +1,26 @@
-import { Form } from "react-router-dom";
-
 const IMGBB_API_KEY = "c2b1c238bfdac81898af66929acc84b5"
+
 const ENDPOINT = "https://api.imgbb.com/1/upload";
 
-export const uploadImage =  async (file)=> {
+export const uploadImage = async (file) => {
+  const formData = new FormData();
+  formData.append("image", file);
 
-    const formaData = new FormData();
-    FormData.append("image", file);
+  try {
+    const response = await fetch(`${ENDPOINT}?key=${IMGBB_API_KEY}`, {
+      method: "POST",
+      body: formData,
+    });
 
-    try {
-        
-        const response = await fetch(`${ENDPOINT}?KEY=${IMGBB_API_KEY}`, {
+    const data = await response.json();
 
-            method: "POST",
-            body: formaData,
-        });
-
-        const data = await response.json()
-        if(!data.sucess){
-
-            throw new Error("Error al subir imagen");
-        }
-        return data.data.url;
-
-    } catch (error){
-        console.error("ImgBB error:", error);
-        throw error;
-        
+    if (!data.success) {
+      throw new Error("Error al subir la imagen");
     }
 
-}
-
+    return data.data.url;
+  } catch (error) {
+    console.error("ImgBB error:", error);
+    throw error;
+  }
+};
