@@ -40,7 +40,7 @@ export const ItemListContainer = () => {
 
   return (
     <section>
-      <h1>Productos</h1>
+      <h1 className="catalog-title">Nuestros Productos</h1>
 
     <div className="category-filter">
     <label htmlFor="category">Filtrar por categoría:</label>  
