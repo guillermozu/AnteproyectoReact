@@ -1,52 +1,20 @@
-
-.category-filter {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 20px 0 30px;
+.category-group label,
+.category-group select {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  color: #343a40;
 }
 
-.category-filter label {
+.category-group label {
   font-weight: 600;
-  color: #333;
-  font-size: 15px;
+  letter-spacing: 0.4px;
 }
 
-.category-select {
-  min-width: 220px;
-  padding: 10px 38px 10px 14px;
+.category-group select {
+  font-weight: 500;
+  text-align: center;
+  padding: 10px 14px;
   border: 1px solid #ced4da;
   border-radius: 8px;
   background-color: #fff;
-  color: #333;
-  font-size: 15px;
-  cursor: pointer;
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.category-select:hover {
-  border-color: #0d6efd;
-}
-
-.category-select:focus {
-  border-color: #0d6efd;
-  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
-}
-
-.category-select option {
-  padding: 10px;
-  background-color: #fff;
-  color: #333;
-}
-
-@media (max-width: 576px) {
-  .category-filter {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .category-select {
-    width: 100%;
-  }
 }

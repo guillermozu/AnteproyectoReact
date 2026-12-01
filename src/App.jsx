@@ -10,6 +10,8 @@ import { AdminLayout } from "./layouts/AdminLayout";
 import { Login } from "./components/Login/Login";
 import { ProtectedRoute } from "./components/ProtectedRoute/ProtectedRoute";
 import { Dashboard } from "./components/adminComponents/Dashboard/Dashboard";
+import { ProductListAdmin } from "./components/adminComponents/ProductListAdmin/ProductListAdmin";
+
 
 function App() {
   return (
@@ -40,7 +42,10 @@ function App() {
           <Route index element={<Navigate to={"dashboard"} />} />
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="products/new" element={<ProductFormContainer />} />
+          <Route path="products/edit/:id" element={<ProductFormContainer />} />
+          
           <Route path="products/success/:id" element={<ProductSuccess />} />
+           <Route path="products" element={<ProductListAdmin />} />
         </Route>
       </Routes>
     </>

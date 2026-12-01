@@ -6,9 +6,11 @@ import {
   getDocs,
   query,
   where,
+  updateDoc,
+  deleteDoc,
+
 } from "firebase/firestore";
 import { db } from "../firebase/config";
-import { ProductFormUI } from "../components/adminComponents/ProductForm/ProductFormUI";
 
 //Todas las funciones van a utilizar esta coleccion.
 //La hacemos global y que todas la usen en vez defirla varias veces
@@ -94,10 +96,38 @@ export const createProduct = async (productData) => {
     console.error("Error al crear producto:", error);
     throw error;
   }
+
+
+};
+
+/* MODIFICAR PRODUCTO */
+export const updateProduct = async (id, productData) => {
+  try {
+    const productRef = doc(productsRef, id);
+
+    await updateDoc(productRef, productData);
+
+    return true;
+  } catch (error) {
+    console.error("Error al modificar producto:", error);
+    throw error;
+  }
 };
       
 
+/* ELIMINAR PRODUCTO */
+export const deleteProduct = async (id) => {
+  try {
+    const productRef = doc(productsRef, id);
 
+    await deleteDoc(productRef);
+
+    return true;
+  } catch (error) {
+    console.error("Error al eliminar producto:", error);
+    throw error;
+  }
+};
 
 
 

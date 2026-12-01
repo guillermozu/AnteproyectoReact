@@ -8,14 +8,14 @@ export const Dashboard = () => {
   return (
     <div className="dashboard">
       <header className="dashboard-header">
-        <h2>Panel de administración</h2>
+        <h2>PANEL </h2>
 
         <div className="header-actions">
           <Link className="btn btn-secondary" to="/">
             Volver a la tienda
           </Link>
           <button className="btn bg-delete primary" onClick={logout}>
-            Cerrar sesión
+            Cerrar 
           </button>
         </div>
       </header>
@@ -28,19 +28,19 @@ export const Dashboard = () => {
             ➕ Cargar
           </Link>
 
-          <Link to="#" className="action-card disabled">
+          <Link to="/admin/products" className="action-card ">
             ✏️ Modificar
           </Link>
 
-          <Link to="#" className="action-card disabled">
+          <Link to="/admin/products" className="action-card ">
             🗑️ Eliminar
           </Link>
         </div>
       </section>
 
       <section className="dashboard-help">
-        <h3>Ayuda</h3>
-        <p>Desde este panel podés gestionar los productos de la tienda.</p>
+        
+        <h4>GESTON DE PRODUCTOS DE LA TIENDA</h4>
       </section>
     </div>
   );

@@ -1,3 +1,4 @@
+
 export const ProductFormUI = ({
   product,
   errors,
@@ -5,11 +6,22 @@ export const ProductFormUI = ({
   onChange,
   onFileChange,
   onSubmit,
+  isEditing,
+  onBack,
 }) => {
   return (
     <section>
+      <button
+
+          type="button"
+          className="btn btn-secondary"
+          onClick={onBack}>
+              ← Volver al listado
+        </button>
       <form className="product-form" onSubmit={onSubmit}>
-        <h2>Agregar nuevo producto</h2>
+        <h2>
+          {isEditing ? "Modificar producto" : "Agregar nuevo producto"}
+        </h2>
 
         <div>
           <label>Nombre:</label>
@@ -21,6 +33,7 @@ export const ProductFormUI = ({
           />
           {errors.name && <p className="error">{errors.name}</p>}
         </div>
+
         <div>
           <label>Precio:</label>
           <input
@@ -56,16 +69,37 @@ export const ProductFormUI = ({
 
         <div>
           <label>Imagen:</label>
-          <input type="file" accept="image/*" onChange={onFileChange} />
+          <input
+            type="file"
+            accept="image/*"
+            onChange={onFileChange}
+          />
+
+          {product.image && (
+            <div className="current-image">
+              <p>Imagen actual:</p>
+              <img
+                src={product.image}
+                alt={product.name}
+                width="150"
+              />
+            </div>
+          )}
+
           {errors.file && <p className="error">{errors.file}</p>}
         </div>
-
+        
         <button className="btn bg-primary" type="submit" disabled={loading}>
-          {loading ? "Guardando..." : "Guardar"}
+          {loading
+            ? "Guardando..."
+            : isEditing
+              ? "Guardar cambios"
+              : "Crear producto"}
         </button>
 
         {errors.general && <p className="error">{errors.general}</p>}
       </form>
+      
     </section>
   );
 };

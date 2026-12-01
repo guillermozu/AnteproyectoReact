@@ -17,6 +17,7 @@ export const Nav = () => {
             Carrito
             {totalItems > 0 && <span className="incart">{totalItems}</span>}
           </Link>
+          
         </li>
       </ul>
     </nav>
